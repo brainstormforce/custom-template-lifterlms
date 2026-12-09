@@ -7,7 +7,7 @@
 | Key | Value |
 |-----|-------|
 | **Plugin Name** | Custom Template for LifterLMS |
-| **Version** | 1.0.6 |
+| **Version** | 1.0.7 |
 | **Text Domain** | custom-template-lifterlms |
 | **Main File** | `custom-template-lifterlms.php` |
 | **PHP Files** | 4 |

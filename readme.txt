@@ -3,8 +3,8 @@ Contributors: pratikchaskar
 Tags: lifterlms, course, page-buider, beaver builder, elementor, visual composer
 Requires at least: 4.4
 Requires PHP: 5.3
-Tested up to: 7.1
-Stable tag: 1.0.6
+Tested up to: 7.2
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,11 @@ Convert the default LifterLMS course template that appears for non enrolled stud
 This plugin currently works best with the <a href="https://wpastra.com/?utm_source=wp-org&utm_medium=readme&utm_campaign=custom-templates-lifterlms">Astra Theme</a>.
 
 == Changelog ==
+
+= 1.0.7 =
+- Improvement: Compatibility with WordPress 7.2.
+- Fix: A course or membership could lose its assigned custom template when it was updated outside the edit screen (for example with Quick Edit, the REST API or WP-CLI).
+- Fix: An empty `course_template` custom field was added to posts, pages and other content whenever they were saved.
 
 = 1.0.6 =
 - Fix: Updated Readme file.

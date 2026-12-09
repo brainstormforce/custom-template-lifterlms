@@ -4,7 +4,7 @@
 
 Custom Template for LifterLMS is a WordPress plugin by Brainstorm Force. Replace default LifterLMS course template for non-enrolled students with a custom page-builder template.
 
-- **Version:** 1.0.6
+- **Version:** 1.0.7
 - **Text Domain:** custom-template-lifterlms
 - **Main File:** custom-template-lifterlms.php
 - **Requires:** WordPress, PHP 5.6+
