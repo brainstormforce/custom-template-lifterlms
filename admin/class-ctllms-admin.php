@@ -308,14 +308,46 @@ if ( ! class_exists( 'CTLLMS_Admin' ) ) {
 		/**
 		 * Save Course Landing Page Id.
 		 *
+		 * Runs only when the course / membership edit screen form is submitted,
+		 * so that saves from anywhere else (REST API, WP-CLI, Quick Edit, etc.)
+		 * do not reset the selected template.
+		 *
 		 * @param  int $post_id Current Post id.
 		 * @return void
 		 */
 		public function save_course_landing_page( $post_id ) {
 
-			$landing_page_id = ( isset( $_POST['course_template'] ) ) ? absint( $_POST['course_template'] ) : ''; //phpcs:ignore WordPress.CSRF.NonceVerification.NoNonceVerification
+			// The template selector is only available for courses and memberships.
+			if ( ! in_array( get_post_type( $post_id ), array( 'course', 'llms_membership' ), true ) ) {
+				return;
+			}
 
-			update_post_meta( $post_id, 'course_template', $landing_page_id );
+			if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
+				return;
+			}
+
+			// The selector is rendered inside the LifterLMS metabox, verify the nonce added by LifterLMS.
+			if ( ! isset( $_POST['lifterlms_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['lifterlms_meta_nonce'] ) ), 'lifterlms_save_data' ) ) {
+				return;
+			}
+
+			// Bail if the template selector was not submitted.
+			if ( ! isset( $_POST['course_template'] ) ) {
+				return;
+			}
+
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				return;
+			}
+
+			$landing_page_id = absint( $_POST['course_template'] );
+
+			if ( $landing_page_id ) {
+				update_post_meta( $post_id, 'course_template', $landing_page_id );
+			} else {
+				// "None" is selected.
+				delete_post_meta( $post_id, 'course_template' );
+			}
 		}
 	}
 } // End if(). phpcs:ignore Squiz.PHP.CommentedOutCode.Found.
